@@ -243,7 +243,7 @@ const subjects = [
       </ul>
     `
   },
-  {
+{
     id: "fluid-mechanics",
     semester: 3,
     code: "ME21005 · FLUID MECHANICS",
@@ -252,13 +252,10 @@ const subjects = [
     readTime: "8 min read",
     article: `
       <p>Fluid Mechanics (ME21005) is a Professional Core course for B.Tech (Mechanical Engineering) students, taken in the third semester.</p>
-
       <h3>Prerequisites</h3>
       <p>Nil.</p>
-
       <h3>Course structure</h3>
       <p><strong>L-T-P-C:</strong> 3-0-0-3 &nbsp;·&nbsp; <strong>Total instructional hours:</strong> 36</p>
-
       <h3>Unit-wise syllabus</h3>
       <ul>
         <li><strong>Unit 1 — Introduction</strong> (4 hrs): Fluids and continuum, properties of fluids, pressure and stress tensor, classification of fluids.</li>
@@ -267,7 +264,6 @@ const subjects = [
         <li><strong>Unit 4 — Fluid Dynamics</strong> (16 hrs): Euler equation, Bernoulli's equation and its applications; Reynolds transport theorem — conservation of mass, linear and angular momentum; Stokes law of viscosity and Navier-Stokes equations — some exact solutions. Internal flows — pipe flow, friction factor, Moody's diagram, minor and major losses, pipe networks.</li>
         <li><strong>Unit 5 — Dimensional Analysis</strong> (4 hrs): Fundamental concepts, Buckingham π-theorem, model analysis and similarity.</li>
       </ul>
-
       <h3>Course outcomes</h3>
       <p>After completion of the course, students will be able to:</p>
       <ul>
@@ -277,7 +273,6 @@ const subjects = [
         <li>Analyze forces, losses, and applications of momentum and energy equations.</li>
         <li>Evaluate relevant fluid flow problems.</li>
       </ul>
-
       <h3>Text books &amp; reference books</h3>
       <ul>
         <li>S.K. Som, G. Biswas and S. Chakraborty, <strong>Introduction to Fluid Mechanics and Fluid Machines</strong>, Tata McGraw Hill.</li>
@@ -286,9 +281,40 @@ const subjects = [
         <li>Frank M. White, <strong>Fluid Mechanics</strong>, McGraw Hill.</li>
         <li>James E.A. John and William L. Haberman, <strong>Introduction to Fluid Mechanics</strong>, Prentice Hall.</li>
       </ul>
+      <h3>Fluid Mechanics resources</h3>
+      <h4>Major books followed in class</h4>
+      <ul>
+        <li><strong>Som and Biswas</strong> — for questions.</li>
+        <li><strong>Cengel and Cimbala</strong> — for theory.</li>
+        <li><strong>Kundu and Cohen</strong> — use only as a reference, not as your primary source of information.</li>
+      </ul>
+      <h4>Lecture playlists</h4>
+      <p>The resources suggested here are ones you should start following right from the start of the semester — please don't attempt to study all of this the night before the exam. The entire syllabus is covered across these playlists, though you may have to dig around a little bit sometimes.</p>
+      <ul>
+        <li><strong><a href="https://www.youtube.com/playlist?list=PL3zvA_WajfGCmUQch2UbOTu3ofmuEcnba" target="_blank" rel="noopener noreferrer">Lectures on Fluid Mechanics by Dr. Suman Chakraborty</a></strong> — these lectures are amazing. Watch them and try to make your own notes. If your handwriting is really bad, <a href="https://drive.google.com/file/d/1MTk9tM-xiKZbutktEToZObGpDvK-0r-F/view?usp=drive_link" target="_blank" rel="noopener noreferrer">typed notes are available here</a>. Get them printed if you can, so you can annotate them.</li>
+        <li><strong><a href="https://www.youtube.com/playlist?list=PLbMVogVj5nJTZJHsH6uLCO00I-ffGyBEm" target="_blank" rel="noopener noreferrer">Lectures by Dr. S.K. Som</a></strong> — good lectures too, but the video quality is poor. If you can tolerate that, go for it. <a href="https://drive.google.com/file/d/1Ypi2t5ev7VJ3xCcjN-eTFEoLRs00ofMA/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Notes here</a> (incomplete).</li>
+        <li><strong>Fluid Mechanics, by CPPMechEngTutorials</strong> — <a href="https://www.youtube.com/watch?v=clVwKynHpB0&list=PLZOZfX_TaWAGocs2k5QmTL44OKOl7rn34" target="_blank" rel="noopener noreferrer">Part I</a> and <a href="https://www.youtube.com/watch?v=kxhTMc8tyEo&list=PLZOZfX_TaWAE7uM59dIBr-rH73WTJCcp_" target="_blank" rel="noopener noreferrer">Part II</a>. If you like watching foreign lectures, these are great.</li>
+        <li><strong><a href="https://nptel.ac.in/courses/112104118" target="_blank" rel="noopener noreferrer">NPTEL webcourse</a></strong> — if you prefer reading over watching lectures, you might like this one. A <a href="https://drive.google.com/file/d/1fCuU2cw-D4zWRJfmWJDoxexrd5Rrfqk9/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF version of the same course</a> is also available.</li>
+        <li><strong><a href="https://questions.examside.com/past-years/year-wise/gate/gate-me" target="_blank" rel="noopener noreferrer">GATE PYQs</a></strong></li>
+      </ul>
+      <h4>For those who just want to somehow pass the exam</h4>
+      <ul>
+        <li><strong><a href="https://www.youtube.com/playlist?list=PL9RcWoqXmzaLnlGN39w2-1jyFyI_ALVa3" target="_blank" rel="noopener noreferrer">GATE Academy by Umesh Dhande</a></strong> — he keeps things short and concise. Try to study fluid dynamics from Suman Chakraborty if you can — those lectures offer a much richer and deeper understanding than these videos.</li>
+      </ul>
+      <ul>
+        <li><a href="https://drive.google.com/drive/folders/1MUK29ILgLREdN3JWorTL4ms_CDkPxvrh?usp=sharing" target="_blank" rel="noopener noreferrer">Tutorial sheets</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1klzi6pnFlOdWxrPEfXspyx69eselL0nr?usp=drive_link" target="_blank" rel="noopener noreferrer">Lecture slides</a></li>
+      </ul>
+      <h4>Fun stuff</h4>
+      <p>Feel free to completely ignore this section. The content here is not for your exams; it's only so that you can feel the beauty of the subject that is fluid mechanics.</p>
+      <ul>
+        <li><strong>The classic National Committee for Fluid Mechanics Films (NCFMF)</strong> — they may feel a little old, but trust, they are beautifully made. <a href="https://www.youtube.com/watch?v=plkDAEx80bQ&list=PLfF--3o8i4r82vJ0kjCVYgqKgyVM5QwN0" target="_blank" rel="noopener noreferrer">YouTube playlist</a>, and the <a href="https://web.mit.edu/hml/ncfmf.html" target="_blank" rel="noopener noreferrer">official website</a> with all the relevant PDFs corresponding to the videos. Recommended starting films: Flow Visualization, Vorticity, Boundary Layer Control, Surface Tension, and Low Reynolds Number Flow.</li>
+        <li><strong><a href="https://www.flowvis.org/" target="_blank" rel="noopener noreferrer">Flow Visualisation: A course on the physics and art of fluid flow</a></strong> — a nice resource for those who are in love with flow visualisation.</li>
+        <li><strong><a href="https://learncheme.com/simulations/fluid-mechanics/" target="_blank" rel="noopener noreferrer">LearnChemE simulations</a></strong> — a nice place for FAFO. Feel free to mess around and get a feel of things. A major amount of topics from our syllabus have their simulations here. It's basic, but gets the job done.</li>
+        <li><strong><a href="https://drive.google.com/file/d/1XCdcUnxieXj4lIVTSDCNLYk40bVw_n-w/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Album of Fluid Motion</a></strong> — amazing pictures.</li>
+      </ul>
     `
-  },
-  {
+  },  {
     id: "applied-thermal-engineering",
     semester: 3,
     code: "ME21007 · THERMAL ENGINEERING",
