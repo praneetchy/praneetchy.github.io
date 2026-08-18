@@ -1,61 +1,340 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Article — Course Catalog</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+/* ==========================================================================
+   COURSE CATALOG — shared styles
+   Theme: technical drafting sheet / blueprint.
+   Classic serif typography using Cormorant Garamond.
+   ========================================================================== */
 
-  <div class="wrap">
-    <a id="backLink" class="back-link" href="index.html">← Back to catalog</a>
+:root {
+  --blueprint: #0f2a4a;
+  --blueprint-deep: #0a1f38;
+  --blueprint-light: #16385f;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --ink: #edeff2;
+  --ink-dim: #aab8c9;
+  --brass: #c9a15a;
+  --stamp: #d1584a;
 
-    <div id="content">
-      <!-- Filled in automatically from data.js based on the ?id= in the URL -->
-    </div>
-  </div>
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Courier New", monospace;
+}
 
-  <script src="data.js"></script>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
-    const subject = subjects.find(s => s.id === id);
-    const content = document.getElementById("content");
-    const backLink = document.getElementById("backLink");
+* {
+  box-sizing: border-box;
+}
 
-    if (subject) {
-      document.title = subject.title + " — Course Catalog";
+html {
+  scroll-behavior: smooth;
+}
 
-      // Send "back" to the subject's own semester list rather than the
-      // top-level semester picker, so navigation feels continuous.
-      backLink.href = `index.html?sem=${subject.semester}`;
-      backLink.textContent = `← Back to Semester ${subject.semester}`;
+body {
+  margin: 0;
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-      content.innerHTML = `
-        <header class="article-header">
-          <div class="article-code">${subject.code}</div>
-          <h1 class="article-title">${subject.title}</h1>
-          <div class="article-meta">Semester ${subject.semester} · ${subject.readTime}</div>
-        </header>
-        <article class="article-body">
-          ${subject.article}
-        </article>
-      `;
-    } else {
-      backLink.href = "index.html";
-      backLink.textContent = "← Back to semesters";
+a {
+  color: inherit;
+}
 
-      content.innerHTML = `
-        <div class="not-found">
-          <p>Couldn't find that subject.</p>
-          <p><a class="back-link" style="margin:0" href="index.html">← Back to semesters</a></p>
-        </div>
-      `;
-    }
-  </script>
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
-</body>
-</html>
+/* ---------- Title block (header) ---------- */
+
+.title-block {
+  border-bottom: 1px solid var(--line-strong);
+  padding: 48px 0 32px;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--brass);
+  display: inline-block;
+}
+
+.site-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 56px);
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.site-subtitle {
+  color: var(--ink-dim);
+  max-width: 60ch;
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ---------- Subject grid + cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding-bottom: 64px;
+}
+
+.card {
+  position: relative;
+  background: var(--blueprint-light);
+  border: 1px solid var(--line-strong);
+  padding: 26px 22px 22px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--brass);
+  background: #1a3f6b;
+  outline: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+/* rivets */
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+  opacity: 0.55;
+}
+
+.card::before {
+  left: 10px;
+}
+
+.card::after {
+  right: 10px;
+}
+
+.card-number {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--brass);
+  letter-spacing: 0.05em;
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.card-summary {
+  color: var(--ink-dim);
+  font-size: 14.5px;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.card-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-dim);
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 12px;
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-cta {
+  color: var(--stamp);
+  font-weight: 600;
+}
+
+/* ---------- Article page ---------- */
+
+.back-link {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 32px 0 24px;
+}
+
+.back-link:hover {
+  color: var(--brass);
+}
+
+.article-header {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--blueprint-light);
+  padding: 30px 28px;
+  margin-bottom: 40px;
+}
+
+.article-header::before,
+.article-header::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+  opacity: 0.55;
+}
+
+.article-header::before {
+  left: 10px;
+}
+
+.article-header::after {
+  right: 10px;
+}
+
+.article-code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.article-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(32px, 4.5vw, 44px);
+  margin: 0 0 12px;
+  line-height: 1.1;
+}
+
+.article-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.article-body {
+  max-width: 68ch;
+  font-size: 17px;
+  padding-bottom: 80px;
+}
+
+.article-body h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--brass);
+  font-size: 22px;
+  line-height: 1.2;
+  margin-top: 36px;
+}
+
+.article-body p {
+  margin: 0 0 18px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+
+.article-body li {
+  margin-bottom: 8px;
+}
+
+.article-body strong {
+  color: #fff;
+}
+
+.article-body a {
+  color: var(--stamp);
+  text-decoration-color: rgba(209, 88, 74, 0.4);
+}
+
+.not-found {
+  padding: 60px 0;
+  color: var(--ink-dim);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 48px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .title-block {
+    padding: 32px 0 24px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-title {
+    font-size: 38px;
+  }
+
+  .article-title {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
