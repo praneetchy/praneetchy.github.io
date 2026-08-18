@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article — Course Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <a id="backLink" class="back-link" href="index.html">← Back to catalog</a>
+
+    <div id="content">
+      <!-- Filled in automatically from data.js based on the ?id= in the URL -->
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const subject = subjects.find(s => s.id === id);
+    const content = document.getElementById("content");
+    const backLink = document.getElementById("backLink");
+
+    if (subject) {
+      document.title = subject.title + " — Course Catalog";
+
+      // Send "back" to the subject's own semester list rather than the
+      // top-level semester picker, so navigation feels continuous.
+      backLink.href = `index.html?sem=${subject.semester}`;
+      backLink.textContent = `← Back to Semester ${subject.semester}`;
+
+      content.innerHTML = `
+        <header class="article-header">
+          <div class="article-code">${subject.code}</div>
+          <h1 class="article-title">${subject.title}</h1>
+          <div class="article-meta">Semester ${subject.semester} · ${subject.readTime}</div>
+        </header>
+        <article class="article-body">
+          ${subject.article}
+        </article>
+      `;
+    } else {
+      backLink.href = "index.html";
+      backLink.textContent = "← Back to semesters";
+
+      content.innerHTML = `
+        <div class="not-found">
+          <p>Couldn't find that subject.</p>
+          <p><a class="back-link" style="margin:0" href="index.html">← Back to semesters</a></p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
